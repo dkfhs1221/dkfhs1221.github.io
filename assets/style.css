@@ -47,6 +47,7 @@ body {
 }
 
 img, svg { max-width: 100%; height: auto; }
+.nw { white-space: nowrap; }
 a { color: var(--emerald-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--emerald); }
 strong { color: var(--text); font-weight: 700; }
@@ -337,7 +338,7 @@ blockquote {
 }
 .trust-dates div { min-width: 0; }
 .trust-dates dt { font-size: .74rem; font-weight: 700; letter-spacing: .08em; color: #94a3b8; margin-bottom: 2px; }
-.trust-dates dd { margin: 0; font-size: .92rem; font-weight: 600; color: #f1f5f9; }
+.trust-dates dd { margin: 0; font-size: .92rem; font-weight: 600; color: #f1f5f9; word-break: keep-all; overflow-wrap: normal; }
 .trust-note { margin: 0; font-size: .84rem; line-height: 1.7; color: #94a3b8; }
 .trust-note strong { color: #e2e8f0; }
 

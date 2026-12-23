@@ -33,6 +33,11 @@ def strip_tags(s: str) -> str:
     return re.sub(r"<[^>]+>", "", str(s))
 
 
+def nw_hyph(s: str) -> str:
+    """영문 복합어(T-Bill 등)가 줄바꿈으로 쪼개지지 않게 span 으로 감싼다."""
+    return re.sub(r"([A-Za-z0-9]+(?:-[A-Za-z0-9]+)+)", r'<span class="nw">\1</span>', s)
+
+
 def iso_dt(date_str: str) -> str:
     return f"{date_str}T00:10:00+09:00"
 
@@ -464,7 +469,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
     <div class="wrap narrow">
       {breadcrumb}
       <span class="pill pill-cat">{esc(post["category"])}</span>
-      <h1>{post["h1"]}</h1>
+      <h1>{nw_hyph(esc(post["h1"]))}</h1>
       <p class="lead">{post["description"]}</p>
       <div class="article-meta">
         <span>작성 <strong>{esc(SITE["author"])}</strong></span>
