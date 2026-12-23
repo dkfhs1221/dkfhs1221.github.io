@@ -4,7 +4,7 @@
 사이트 검증 스크립트 — 로컬 산출물 또는 배포된 라이브 URL을 점검합니다.
 사용법:
   python3 tools/validate_site.py                 # 로컬 폴더 검증
-  python3 tools/validate_site.py --live          # https://dkfhs1221.github.io 라이브 검증
+  python3 tools/validate_site.py --live          # https://haesun-note.vercel.app 라이브 검증
 """
 from __future__ import annotations
 
@@ -183,6 +183,8 @@ def main():
         errors.append("robots.txt Allow/Sitemap 누락")
     if re.search(r"Disallow:\s*/\s*$", robots, re.M):
         errors.append("robots.txt 에 Disallow: / 존재")
+    if "dkfhs1221.github.io" in robots:
+        errors.append("robots.txt 에 옛 주소 잔여")
 
     ok, llms = fetch("/llms.txt")
     print(f"[llms.txt] HTTP {ok}, {len(llms)} chars")
@@ -193,12 +195,16 @@ def main():
             errors.append(f"llms.txt 에 URL 누락: {path}")
     if "기준일" not in llms:
         errors.append("llms.txt 에 기준일 언급 없음")
+    if "dkfhs1221.github.io" in llms or f"{BASE}/" not in llms:
+        errors.append("llms.txt 주소 불일치")
 
     ok, sitemap = fetch("/sitemap.xml")
     print(f"[sitemap.xml] HTTP {ok}")
     if ok != 200:
         errors.append("sitemap.xml HTTP != 200")
     else:
+        if "dkfhs1221.github.io" in sitemap:
+            errors.append("sitemap.xml 에 옛 주소 잔여")
         root = ET.fromstring(sitemap)
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [u.findtext("s:loc", namespaces=ns) for u in root.findall("s:url", ns)]
@@ -209,6 +215,9 @@ def main():
         for u in root.findall("s:url", ns):
             if not u.findtext("s:lastmod", namespaces=ns):
                 errors.append("sitemap.xml lastmod 누락")
+        for loc in locs:
+            if loc and not loc.startswith(BASE):
+                errors.append(f"sitemap.xml 주소 불일치: {loc}")
         print(f"  sitemap urls: {len(locs)}")
 
     ok, rss = fetch("/rss.xml")
@@ -216,6 +225,8 @@ def main():
     if ok != 200:
         errors.append("rss.xml HTTP != 200")
     else:
+        if "dkfhs1221.github.io" in rss or f"{BASE}/" not in rss:
+            errors.append("rss.xml 주소 불일치")
         rroot = ET.fromstring(rss)
         items = rroot.findall("./channel/item")
         print(f"  rss items: {len(items)}")
@@ -300,6 +311,8 @@ def main():
                 errors.append(f"{path} 화면에 개인정보 의심 패턴: {pat}")
         if re.search(r"@gmail\.com|최아론|choialon", html_text):
             errors.append(f"{path} HTML 에 개인정보 의심 문자열")
+        if "dkfhs1221.github.io" in html_text:
+            errors.append(f"{path} HTML 에 옛 주소 잔여")
         campaign = "home" if path == "/" else ("about" if path == "/about/" else path.strip("/").split("/")[-1])
         tistory_links = [l for l in c.links if l.get("href") and "future-economicfreedom.tistory.com" in l["href"]]
         if not tistory_links:

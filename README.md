@@ -1,6 +1,6 @@
-# 해선최부장 재테크 노트 — 무료 GEO 정적 블로그 (GitHub Pages)
+# 해선최부장 재테크 노트 — 무료 GEO 정적 블로그 (Vercel)
 
-`https://dkfhs1221.github.io/` — 순수 정적 HTML + CSS, 빌드 스크립트(`build.py`)로 생성되는 무료(0원) GEO(Generative Engine Optimization) 블로그입니다.
+`https://haesun-note.vercel.app/` — 순수 정적 HTML + CSS, 빌드 스크립트(`build.py`)로 생성되는 무료(0원) GEO(Generative Engine Optimization) 블로그입니다. GitHub 저장소(`dkfhs1221/dkfhs1221.github.io`)의 `main` 브랜치에 푸시하면 Vercel이 자동 재발표합니다.
 
 ## 구조
 
@@ -33,7 +33,7 @@ python3 build.py
 python3 tools/validate_site.py          # 로컬 검증
 ```
 
-4. 변경 사항을 커밋하고 푸시하면 1~2분 안에 GitHub Pages에 반영됩니다.
+4. 변경 사항을 커밋하고 푸시하면 10~30초 안에 Vercel(`https://haesun-note.vercel.app/`)에 반영됩니다.
 
 ```bash
 git add -A

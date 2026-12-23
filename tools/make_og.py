@@ -86,7 +86,8 @@ def make(kind: str, output_name: str, title: str, category: str, footer: str, fo
     d.rectangle([92, 64, 97, 92], fill=(5, 150, 105))
     brand = ImageFont.truetype(font_path, 26)
     d.text((126, 62), f"{SITE['short_name']} 재테크 노트", font=brand, fill=(241, 245, 249))
-    d.text((748, 66), "dkfhs1221.github.io", font=ImageFont.truetype(font_path, 20), fill=(100, 116, 139))
+    domain = SITE["base_url"].split("://", 1)[-1].rstrip("/")
+    d.text((W - 64 - d.textlength(domain, font=ImageFont.truetype(font_path, 20)), 66), domain, font=ImageFont.truetype(font_path, 20), fill=(100, 116, 139))
 
     # 카테고리 칩
     chip_font = ImageFont.truetype(font_path, 24)
@@ -122,7 +123,7 @@ def main() -> None:
         "home",
         "home.png",
         "돈과 세금을 공식 기준으로 정리하는 재테크 노트",
-        "PILLAR GUIDES",
+        "재테크 가이드",
         "미국 국채 · 건강보험료 · 퇴직소득세·IRP",
         font_path,
     )
