@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>해선최부장 재테크 노트</title>
+    <link>https://dkfhs1221.github.io/</link>
+    <atom:link href="https://dkfhs1221.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>공식 출처와 기준일을 함께 정리하는 무료 재테크 가이드. 미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입·ISA), 퇴직소득세와 IRP 연금 수령 절세 전략을 다룹니다.</description>
+    <language>ko-KR</language>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <item>
+      <title>미국 국채 투자 완전 정리: T-Bill부터 TLT까지 구조 비교</title>
+      <link>https://dkfhs1221.github.io/posts/us-treasury-guide/</link>
+      <guid isPermaLink="true">https://dkfhs1221.github.io/posts/us-treasury-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+      <category>국채·채권</category>
+      <description>미국 국채 T-Bill·T-Note·T-Bond와 SGOV·IEF·TLT ETF의 구조·금리·세금·환율 위험을 2026년 9월 30일 기준 최신 수치로 비교한 가이드. 국내 투자자 매수 3가지 방법과 만기 사다리 전략까지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>건강보험료 절약 완전 가이드: 직장·지역·피부양자, 내 보험료를 낮추는 법</title>
+      <link>https://dkfhs1221.github.io/posts/health-insurance-saving/</link>
+      <guid isPermaLink="true">https://dkfhs1221.github.io/posts/health-insurance-saving/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+      <category>건강보험·노후</category>
+      <description>2026년 직장가입자 건강보험료율 7.19% 기준으로 직장·지역가입자·피부양자 구조, 피부양자 소득·재산 요건, 임의계속가입(최대 36개월)·ISA·사적연금을 활용한 합법적 절약 방법과 은퇴 전 체크리스트를 정리했습니다.</description>
+    </item>
+    <item>
+      <title>퇴직소득세 &amp; IRP 연금 수령 절세 전략: 근속연수공제부터 40% 감면까지</title>
+      <link>https://dkfhs1221.github.io/posts/retirement-tax-irp/</link>
+      <guid isPermaLink="true">https://dkfhs1221.github.io/posts/retirement-tax-irp/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+      <category>퇴직·연금세금</category>
+      <description>퇴직소득세 계산 5단계와 근속연수공제·환산급여공제 구조, 퇴직금 1억 원 기준 근속 10년·20년 세금 비교, IRP 연금 수령 시 30%·40% 감면과 주의점을 정리한 절세 가이드입니다.</description>
+    </item>
+  </channel>
+</rss>
