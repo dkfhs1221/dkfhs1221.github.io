@@ -403,11 +403,11 @@ blockquote {
     linear-gradient(150deg, #0f172a 0%, #172136 100%);
   box-shadow: var(--shadow-md);
 }
-.tistory-banner-copy { max-width: 600px; }
+.tistory-banner-copy { max-width: 470px; }
 .tistory-banner .kicker { color: #6ee7b7; }
 .tistory-banner h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.4vw, 1.65rem); line-height: 1.35; letter-spacing: -.025em; color: #fff; }
 .tistory-banner p:last-child { margin: 0; font-size: .92rem; line-height: 1.7; color: #cbd5e1; }
-.tistory-banner-btn { flex-shrink: 0; }
+.tistory-banner-btn { flex-shrink: 0; white-space: nowrap; }
 .btn-tistory { background: rgba(16, 185, 129, .16); color: #a7f3d0; border-color: rgba(52, 211, 153, .45); }
 .btn-tistory:hover { background: rgba(16, 185, 129, .26); color: #d1fae5; }
 

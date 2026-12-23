@@ -655,7 +655,7 @@ def render_index(posts: list[dict]) -> str:
     <p class="hero-lead">미국 국채, 건강보험료, 퇴직소득세·IRP. 어디서 확인하고 어떻게 계산하는지 공식 자료와 기준일을 함께 정리합니다. AI 검색과 일반 검색 모두에서 근거를 확인할 수 있도록 구조화했습니다.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/posts/us-treasury-guide/">미국 국채 가이드 보기</a>
-      <a class="btn btn-tistory" href="{tistory_home}" target="_blank" rel="noopener">📈 티스토리 본진 보기 ({count_label} 미국증시·해외선물·재테크)</a>
+      <a class="btn btn-tistory" href="{tistory_home}" target="_blank" rel="noopener">티스토리 본진 보기 ({count_label} 미국증시·해외선물·재테크)</a>
       <a class="btn btn-ghost" href="/about/">소개 읽기</a>
     </div>
     <ul class="hero-badges" aria-label="사이트 특징">
