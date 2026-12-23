@@ -23,6 +23,53 @@ LIVE = "--live" in sys.argv
 
 PAGES = ["/", "/about/", "/posts/us-treasury-guide/", "/posts/health-insurance-saving/", "/posts/retirement-tax-irp/"]
 
+# 화면에 보이는 텍스트(및 aria-label·alt·title)에 남아 있으면 안 되는 내부 용어·마케팅 표현
+BANNED_VISIBLE_TERMS = [
+    "본진", "기둥", "필명", "AI 검색", "GEO", "SEO", "JSON-LD", "robots.txt", "llms.txt",
+    "무료 정적", "정적 사이트", "송객", "재가공", "재구성", "보강", "원문 블로그", "원문 기준", "원문 게시",
+    "기계가 읽기 쉽게", "구조화했습니다", "에디토리얼", "EDITORIAL POLICY", "Pillar", "Editorial",
+]
+
+# 개인정보가 화면에 노출되면 안 된다
+PERSONAL_PATTERNS = [
+    r"최아론", r"아론", r"choialon", r"010[-.\s]?\d{4}[-.\s]?\d{4}", r"[\w.+-]+@gmail\.com",
+]
+
+
+class VisibleText(HTMLParser):
+    """<body> 안에서 실제로 보이는 텍스트와 이미지/링크 대체 텍스트를 모은다."""
+
+    SKIP = {"script", "style", "noscript", "template", "svg"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_body = False
+        self.skip = 0
+        self.parts: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "body":
+            self.in_body = True
+        if tag in self.SKIP:
+            self.skip += 1
+        if self.in_body and self.skip == 0:
+            for k, v in attrs:
+                if k in ("aria-label", "alt", "title", "placeholder") and v:
+                    self.parts.append(v)
+
+    def handle_endtag(self, tag):
+        if tag == "body":
+            self.in_body = False
+        if tag in self.SKIP and self.skip > 0:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if self.in_body and self.skip == 0:
+            self.parts.append(data)
+
+    def text(self) -> str:
+        return " ".join(" ".join(self.parts).split())
+
 
 class Collector(HTMLParser):
     def __init__(self):
@@ -230,15 +277,29 @@ def main():
                         errors.append(f"{path} JSON-LD {need} 누락")
             if path == "/" and "WebSite" not in types:
                 errors.append("/ JSON-LD WebSite 누락")
-        # 티스토리 송객 박스 & UTM 추적
+        # 티스토리 관련 글 박스 & UTM 추적
         if path.startswith("/posts/"):
             if html_text.count('class="funnel-box') < 2:
-                errors.append(f"{path} 티스토리 송객 박스(중간·하단) 누락")
-            if "티스토리 본진에서 심화·최신 글 이어 보기" not in html_text:
-                errors.append(f"{path} 송객 박스 제목 누락")
+                errors.append(f"{path} 티스토리 관련 글 박스(중간·하단) 누락")
+            if html_text.count("관련 글 더 보기") < 2:
+                errors.append(f"{path} 관련 글 박스 제목 누락")
         if path == "/":
-            if html_text.count("티스토리 본진 보기") < 2:
-                errors.append("/ 티스토리 본진 보기 버튼 누락")
+            if "티스토리 블로그 보기" not in html_text:
+                errors.append("/ 히어로 티스토리 버튼 누락")
+            if "티스토리에서 전체 글 보기" not in html_text:
+                errors.append("/ 티스토리 배너 버튼 누락")
+        # 화면에 보이는 텍스트에 내부 용어·개인정보가 없는지 검사
+        vt = VisibleText()
+        vt.feed(html_text)
+        visible = vt.text()
+        for term in BANNED_VISIBLE_TERMS:
+            if term in visible:
+                errors.append(f"{path} 화면에 금지 용어 노출: {term!r}")
+        for pat in PERSONAL_PATTERNS:
+            if re.search(pat, visible):
+                errors.append(f"{path} 화면에 개인정보 의심 패턴: {pat}")
+        if re.search(r"@gmail\.com|최아론|choialon", html_text):
+            errors.append(f"{path} HTML 에 개인정보 의심 문자열")
         campaign = "home" if path == "/" else ("about" if path == "/about/" else path.strip("/").split("/")[-1])
         tistory_links = [l for l in c.links if l.get("href") and "future-economicfreedom.tistory.com" in l["href"]]
         if not tistory_links:

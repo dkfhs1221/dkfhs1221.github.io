@@ -30,11 +30,11 @@ KST = timezone(timedelta(hours=9))
 TISTORY_HOST = "future-economicfreedom.tistory.com"
 TISTORY_COUNT = SITE.get("tistory_post_count")
 TISTORY_COUNT_LABEL = f"{TISTORY_COUNT}편+" if TISTORY_COUNT else "다수"
-FUNNEL_TITLE = "📈 티스토리 본진에서 심화·최신 글 이어 보기"
+FUNNEL_TITLE = "관련 글 더 보기"
 
 
 def tistory_href(url: str, campaign: str) -> str:
-    """티스토리 본진으로 보내는 링크에 유입 추적용 UTM 파라미터를 붙인다."""
+    """티스토리 블로그로 보내는 링크에 유입 추적용 UTM 파라미터를 붙인다."""
     if not url or TISTORY_HOST not in url or "utm_source=" in url:
         return url
     sep = "&" if "?" in url else "?"
@@ -188,20 +188,17 @@ def footer_html(campaign: str = "home") -> str:
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <strong>{esc(SITE['name'])}</strong>
-      <p>{esc(SITE['description'])}</p>
+      <p>미국주식·채권·세금 이야기를 정리하는 {esc(SITE['author'])}의 재테크 노트입니다.</p>
     </div>
     <nav class="footer-nav" aria-label="푸터 링크">
       <a href="/">홈</a>
       <a href="/about/">소개</a>
       <a href="/rss.xml">RSS</a>
-      <a href="/sitemap.xml">Sitemap</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/robots.txt">robots.txt</a>
-      <a href="{esc(tistory_href(SITE['tistory_url'], campaign))}" target="_blank" rel="noopener">티스토리 원문 블로그</a>
+      <a href="{esc(tistory_href(SITE['tistory_url'], campaign))}" target="_blank" rel="noopener">티스토리 블로그</a>
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <p>© 2026 {esc(SITE['author'])} · {esc(SITE['name'])}. 모든 글은 공식 출처와 기준일을 함께 표기합니다.</p>
+    <p>© 2026 {esc(SITE['author'])} · {esc(SITE['name'])}.</p>
     <p>이 사이트의 내용은 일반 정보 제공 목적이며 투자·세무 자문이 아닙니다.</p>
   </div>
 </footer>
@@ -272,11 +269,11 @@ def page_shell(*, head: str, body_class: str, main: str, extra_scripts: str = ""
 
 
 # ---------------------------------------------------------------------------
-# 티스토리 본진 송객 박스
+# 티스토리 블로그 관련 글 박스
 # ---------------------------------------------------------------------------
 
 def render_funnel(post: dict, variant: str = "bottom") -> str:
-    """티스토리 본진 심화 글로 이어지는 송객 박스(mid: 본문 중간 / bottom: FAQ 직후)."""
+    """티스토리 블로그의 관련 글로 이어지는 박스(mid: 본문 중간 / bottom: FAQ 직후)."""
     funnel = post.get("funnel")
     if not funnel or not funnel.get("items"):
         return ""
@@ -284,8 +281,6 @@ def render_funnel(post: dict, variant: str = "bottom") -> str:
     items = []
     for it in funnel["items"]:
         href = esc(tistory_href(it["url"], campaign))
-        is_source = it.get("tag") == "원문"
-        tag_cls = "funnel-tag funnel-tag-source" if is_source else "funnel-tag"
         date = (
             f'<time class="funnel-date" datetime="{esc(it["date"])}">{esc(it["date"].replace("-", "."))}</time>'
             if it.get("date")
@@ -293,7 +288,6 @@ def render_funnel(post: dict, variant: str = "bottom") -> str:
         )
         items.append(
             f'<li class="funnel-item"><a href="{href}" target="_blank" rel="noopener">'
-            f'<span class="{tag_cls}">{esc(it["tag"])}</span>'
             f'<span class="funnel-item-body"><strong class="funnel-item-title">{esc(it["title"])}</strong>'
             f'<span class="funnel-item-desc">{esc(it.get("desc", ""))}</span></span>'
             f'{date}<span class="funnel-arrow" aria-hidden="true">→</span></a></li>'
@@ -305,21 +299,21 @@ def render_funnel(post: dict, variant: str = "bottom") -> str:
     if variant == "mid":
         foot = (
             '<div class="funnel-foot">'
-            '<p class="funnel-note">더 깊은 내용은 티스토리 본진에서 이어집니다.</p>'
-            f'<a class="funnel-more" href="{blog_href}" target="_blank" rel="noopener">티스토리 본진 전체 보기 '
+            '<p class="funnel-note">더 궁금한 내용은 티스토리 블로그에서 이어서 볼 수 있습니다.</p>'
+            f'<a class="funnel-more" href="{blog_href}" target="_blank" rel="noopener">티스토리 블로그 더 보기 '
             '<span aria-hidden="true">→</span></a></div>'
         )
     else:
         foot = (
             '<div class="funnel-foot">'
-            f'<p class="funnel-note">티스토리 본진에는 미국증시·해외선물·재테크 글 {esc(TISTORY_COUNT_LABEL)}가 매일 쌓입니다.</p>'
+            f'<p class="funnel-note">티스토리 블로그에 미국증시·해외선물·재테크 글이 {esc(TISTORY_COUNT_LABEL)} 더 있습니다.</p>'
             f'<a class="btn funnel-btn" href="{blog_href}" target="_blank" rel="noopener">'
-            f'티스토리 본진 전체 보기 ({esc(TISTORY_COUNT_LABEL)}) <span aria-hidden="true">→</span></a></div>'
+            f'티스토리 블로그 전체 보기 ({esc(TISTORY_COUNT_LABEL)}) <span aria-hidden="true">→</span></a></div>'
         )
     return (
-        f'<aside class="funnel-box funnel-{variant}" aria-label="티스토리 본진 심화 글 안내">\n'
+        f'<aside class="funnel-box funnel-{variant}" aria-label="티스토리 블로그 관련 글">\n'
         '<div class="funnel-head">'
-        '<span class="funnel-kicker">티스토리 본진 · 원문 블로그</span>'
+        '<span class="funnel-kicker">티스토리 블로그</span>'
         f'<p class="funnel-title">{FUNNEL_TITLE}</p>'
         f'{lead}</div>\n'
         '<ul class="funnel-list">' + "".join(items) + '</ul>\n'
@@ -428,7 +422,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
     trust_html = (
         '<aside class="trust-box" id="trust" aria-labelledby="trust-title">\n'
         '<h2 id="trust-title" class="trust-title">공식 출처 및 이용 안내</h2>\n'
-        '<p class="trust-lead">이 글의 수치와 제도 설명은 아래 공식 기관 자료와 원문을 기준으로 정리했습니다. '
+        '<p class="trust-lead">이 글의 수치와 제도 설명은 아래 공식 기관 자료를 바탕으로 정리했습니다. '
         "기준일 이후 달라졌을 수 있으므로 결정 전 공식 기관의 최신 기준을 확인하세요.</p>\n"
         '<ul class="trust-sources">' + "".join(source_items) + "</ul>\n"
         '<dl class="trust-dates">'
@@ -437,7 +431,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
         f'<div><dt>최종 업데이트</dt><dd><time datetime="{esc(modified)}">{esc(modified.replace("-", "."))}</time></dd></div>'
         f'<div><dt>수치 기준일</dt><dd>{post.get("baseline", "본문 표기")}</dd></div>'
         "</dl>\n"
-        '<p class="trust-note"><strong>투자·세무 결정 전 공식 기관 최신 기준 확인 안내:</strong> '
+        '<p class="trust-note"><strong>투자 유의사항:</strong> '
         "이 글은 일반 정보 제공 목적이며 특정 상품의 매수·매도 추천이나 투자·세무 자문이 아닙니다. "
         "금리·환율·보험료율·세법은 변동될 수 있으므로, 실제 결정 전 미국 재무부·국세청·국민건강보험공단 등 "
         "공식 기관의 최신 기준을 반드시 확인하세요.</p>\n"
@@ -461,10 +455,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
         '<section class="post-section related" aria-labelledby="related">\n'
         '<h2 id="related">함께 읽으면 좋은 글</h2>\n'
         '<div class="card-grid two">' + "\n".join(related_cards) + "</div>\n"
-        '<p class="origin-note">이 글은 <a href="' + esc(tistory_href(SITE["tistory_url"], campaign)) + '" target="_blank" rel="noopener">'
-        + esc(SITE["name"]) + " 원문 블로그(티스토리)</a>의 공개 글"
-        + (f' <a href="{esc(tistory_href(post["source_url"], campaign))}" target="_blank" rel="noopener">원문 보기</a>' if post.get("source_url") else "")
-        + "을 2026년 12월 시점의 최신 기준에 맞춰 재구성·보강한 것입니다.</p>\n"
+        '<p class="origin-note">이 주제와 관련된 다른 글은 <a href="' + esc(tistory_href(SITE["tistory_url"], campaign)) + '" target="_blank" rel="noopener">티스토리 블로그</a>에서도 볼 수 있습니다.</p>\n'
         "</section>"
     )
 
@@ -619,7 +610,7 @@ def render_index(posts: list[dict]) -> str:
             },
             {
                 "@type": "ItemList",
-                "name": "기둥 글 목록",
+                "name": "주요 글 목록",
                 "itemListOrder": "https://schema.org/ItemListOrderDescending",
                 "numberOfItems": len(posts),
                 "itemListElement": [
@@ -650,29 +641,22 @@ def render_index(posts: list[dict]) -> str:
     main = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> 공식 출처와 기준일을 함께 정리하는 재테크 가이드</p>
-    <h1>돈과 세금을 공식 기준으로 정리하는<br><span class="accent">재테크 노트</span></h1>
-    <p class="hero-lead">미국 국채, 건강보험료, 퇴직소득세·IRP. 어디서 확인하고 어떻게 계산하는지 공식 자료와 기준일을 함께 정리합니다. AI 검색과 일반 검색 모두에서 근거를 확인할 수 있도록 구조화했습니다.</p>
+    <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> 미국주식 · 채권 · 세금 기록</p>
+    <h1>돈과 세금을 알기 쉽게 정리하는<br><span class="accent">재테크 노트</span></h1>
+    <p class="hero-lead">미국 국채, 건강보험료, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 어디서 확인하고 어떻게 계산하는지 사례와 함께 풀어 씁니다.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/posts/us-treasury-guide/">미국 국채 가이드 보기</a>
-      <a class="btn btn-tistory" href="{tistory_home}" target="_blank" rel="noopener">티스토리 본진 보기 ({count_label} 미국증시·해외선물·재테크)</a>
+      <a class="btn btn-tistory" href="{tistory_home}" target="_blank" rel="noopener">티스토리 블로그 보기 ({count_label})</a>
       <a class="btn btn-ghost" href="/about/">소개 읽기</a>
     </div>
-    <ul class="hero-badges" aria-label="사이트 특징">
-      <li>기준일 표기</li>
-      <li>공식 출처 링크</li>
-      <li>FAQ·JSON-LD 구조화</li>
-      <li>100% 무료 정적 사이트</li>
-    </ul>
   </div>
 </section>
 
 <section class="section" id="posts">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Pillar Guides</p>
-      <h2>기둥 글 3편</h2>
-      <p>금융·세금의 큰 결정을 앞두고 꼭 확인해야 할 주제를 깊이 정리했습니다.</p>
+      <h2>주요 글</h2>
+      <p>자주 찾는 주제를 정리했습니다.</p>
     </div>
     <div class="card-grid">
       {"".join(cards)}
@@ -684,11 +668,11 @@ def render_index(posts: list[dict]) -> str:
   <div class="wrap">
     <div class="tistory-banner">
       <div class="tistory-banner-copy">
-        <p class="kicker">Tistory Main Blog</p>
-        <h2 id="tistory-main-title">티스토리 본진 — 미국증시·해외선물·재테크 {count_label}</h2>
-        <p>미국증시 요약이 매일 올라오고, 해외선물·ETF·절세·연금 글을 함께 쌓아 온 원문 블로그입니다. 이곳의 기둥 글은 티스토리 본진의 원문을 2026년 12월 기준으로 재구성한 것입니다.</p>
+        <p class="kicker">티스토리 블로그</p>
+        <h2 id="tistory-main-title">미국증시·해외선물·재테크 {count_label}</h2>
+        <p>미국증시 요약이 매일 올라오고, 해외선물·ETF·절세·연금 글을 함께 쌓아 온 블로그입니다. 미국 국채·건강보험료·퇴직소득세처럼 헷갈리는 주제의 글도 이곳에서 이어서 볼 수 있습니다.</p>
       </div>
-      <a class="btn btn-primary tistory-banner-btn" href="{tistory_home}" target="_blank" rel="noopener">티스토리 본진 보기 ({count_label} 미국증시·해외선물·재테크) <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary tistory-banner-btn" href="{tistory_home}" target="_blank" rel="noopener">티스토리에서 전체 글 보기 ({count_label}) <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -696,7 +680,6 @@ def render_index(posts: list[dict]) -> str:
 <section class="section section-alt" id="topics">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Topics</p>
       <h2>주제로 찾기</h2>
     </div>
     <ul class="topic-list">
@@ -705,38 +688,11 @@ def render_index(posts: list[dict]) -> str:
   </div>
 </section>
 
-<section class="section" id="why">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Editorial Policy</p>
-      <h2>이 블로그가 지키는 3가지</h2>
-    </div>
-    <div class="feature-grid">
-      <div class="feature">
-        <span class="feature-num">01</span>
-        <h3>기준일을 밝힙니다</h3>
-        <p>금리·보험료율·세금처럼 변하는 숫자에는 반드시 기준일을 붙입니다. 오래된 수치를 최신처럼 쓰지 않습니다.</p>
-      </div>
-      <div class="feature">
-        <span class="feature-num">02</span>
-        <h3>공식 출처를 답니다</h3>
-        <p>미국 재무부, 국세청, 국민건강보험공단 등 공식 기관 자료를 확인하고 글 하단에 출처를 연결합니다.</p>
-      </div>
-      <div class="feature">
-        <span class="feature-num">03</span>
-        <h3>AI 검색에도 열려 있습니다</h3>
-        <p>robots.txt에서 AI 검색 봇을 허용하고, llms.txt·sitemap.xml·JSON-LD로 글 구조를 기계가 읽기 쉽게 제공합니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt" id="about-brief">
+<section class="section" id="about-brief">
   <div class="wrap about-brief">
     <div>
-      <p class="kicker">About</p>
       <h2>{esc(SITE["name"])} 소개</h2>
-      <p>필명 <strong>{esc(SITE["author"])}</strong>이 개인 투자자와 직장인을 위해 공식 자료 기준으로 정리하는 재테크 가이드입니다. 특정 상품 추천이나 투자·세무 자문이 아닌 일반 정보 제공을 목적으로 합니다.</p>
+      <p><strong>{esc(SITE["author"])}</strong>이 미국 국채, 건강보험료, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 특정 상품 추천이나 투자·세무 자문이 아닌 일반 정보입니다.</p>
     </div>
     <a class="btn btn-outline" href="/about/">소개 페이지 보기</a>
   </div>
@@ -767,7 +723,7 @@ def render_about(posts: list[dict]) -> str:
     }
     head = head_html(
         title=f"소개 — {SITE['name']}",
-        description=f"{SITE['name']}는 필명 {SITE['author']}이 미국 국채·건강보험료·퇴직소득세·IRP를 공식 출처와 기준일과 함께 정리하는 재테크 가이드입니다. 편집 원칙과 운영 방식을 소개합니다.",
+        description=f"{SITE['name']}는 미국 국채·건강보험료·퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리하는 블로그입니다. 다루는 주제와 운영자를 소개합니다.",
         canonical_path="/about/",
         og_type="website",
         og_image="/assets/og/home.png",
@@ -776,51 +732,39 @@ def render_about(posts: list[dict]) -> str:
     posts_li = "".join(
         f'<li><a href="{esc(p["path"])}">{esc(strip_tags(p["h1"]))}</a> — {esc(p["description"])}</li>' for p in posts
     )
+    tistory_about = esc(tistory_href(SITE["tistory_url"], "about"))
     main = f"""
 <article class="article">
   <header class="article-header">
     <div class="wrap narrow">
       <nav class="breadcrumb" aria-label="breadcrumb"><ol><li><a href="/">홈</a></li><li aria-current="page">소개</li></ol></nav>
-      <span class="pill pill-cat">About</span>
+      <span class="pill pill-cat">소개</span>
       <h1>{esc(SITE["name"])} 소개</h1>
-      <p class="lead">공식 자료와 기준일을 함께 정리하는, 광고 없는 무료 재테크 가이드입니다.</p>
+      <p class="lead">미국 국채, 건강보험료, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다.</p>
     </div>
   </header>
   <div class="wrap narrow article-body">
     <section class="post-section">
       <h2 id="who">누가 쓰나요</h2>
-      <p>이 블로그는 필명 <strong>{esc(SITE["author"])}</strong>이 운영합니다. 개인 투자자와 직장인이 돈에 관한 결정을 내리기 전에 확인해야 할 제도와 숫자를, 공식 기관 자료를 바탕으로 정리해 글로 씁니다.</p>
-      <p>다루는 주제는 세 가지입니다. 미국 국채(T-Bill·T-Note·T-Bond), 건강보험료(직장·지역가입자·피부양자), 퇴직소득세와 IRP 연금 수령입니다.</p>
+      <p>이 블로그는 <strong>{esc(SITE["author"])}</strong>이 직접 운영합니다. 개인 투자자와 직장인이 돈에 관한 결정을 내리기 전에 알아 두면 좋은 제도와 숫자를, 공신력 있는 기관 자료를 바탕으로 쉽게 풀어 씁니다.</p>
+      <p>주로 다루는 주제는 세 가지입니다. 미국 국채(T-Bill·T-Note·T-Bond), 건강보험료(직장·지역가입자·피부양자), 퇴직소득세와 IRP 연금 수령입니다.</p>
     </section>
     <section class="post-section">
-      <h2 id="policy">편집 원칙</h2>
-      <ul>
-        <li><strong>기준일 명시</strong>: 금리·환율·보험료율·세법처럼 변하는 수치는 반드시 기준일을 표기합니다.</li>
-        <li><strong>공식 출처 우선</strong>: 미국 재무부, 국세청, 국민건강보험공단 등 공식 기관 자료와 원문을 글 하단에 연결합니다.</li>
-        <li><strong>과장·추측 금지</strong>: 확인되지 않은 미래 수치나 단정적 수익 약속을 쓰지 않습니다.</li>
-        <li><strong>자문 아님</strong>: 모든 글은 일반 정보 제공 목적이며 특정 상품의 매수·매도 추천이나 투자·세무 자문이 아닙니다.</li>
-      </ul>
-    </section>
-    <section class="post-section">
-      <h2 id="geo">AI 검색(GEO)과 검색 최적화</h2>
-      <p>이 사이트는 AI 검색이 내용을 정확히 인용할 수 있도록 설계된 정적 사이트입니다. <a href="/robots.txt">robots.txt</a>에서 OAI-SearchBot·GPTBot·PerplexityBot·ClaudeBot 등 AI 검색 봇을 명시적으로 허용하고, <a href="/llms.txt">llms.txt</a>에 사이트 소개와 모든 글의 URL·요약·기준일을 정리했습니다. 각 페이지에는 정확히 하나의 H1, 고유한 제목과 설명, JSON-LD(BlogPosting·FAQPage), 정규 URL이 포함됩니다.</p>
-      <ul>
-        <li><a href="/sitemap.xml">sitemap.xml</a> · <a href="/rss.xml">rss.xml</a> · <a href="/llms.txt">llms.txt</a></li>
-        <li>원문 블로그(티스토리): <a href="{esc(tistory_href(SITE['tistory_url'], 'about'))}" target="_blank" rel="noopener">{esc(SITE["tistory_url"])}</a></li>
-      </ul>
+      <h2 id="how">어떤 점을 신경 써서 쓰나요</h2>
+      <p>금리·환율·보험료율·세금처럼 자주 바뀌는 숫자는 글마다 기준일을 적고, 확인 가능한 공식 기관 자료를 바탕으로 정리합니다. 확인되지 않은 내용이나 단정적인 수익 약속은 쓰지 않습니다.</p>
+      <p>티스토리 블로그에도 미국증시·해외선물·재테크 글을 꾸준히 올리고 있습니다. <a href="{tistory_about}" target="_blank" rel="noopener">티스토리 블로그 보기</a></p>
     </section>
     <section class="post-section">
       <h2 id="posts">정리한 글</h2>
       <ul>{posts_li}</ul>
     </section>
     <aside class="trust-box" id="trust" aria-labelledby="trust-title">
-      <h2 id="trust-title" class="trust-title">운영 및 이용 안내</h2>
-      <p class="trust-lead">이 사이트는 GitHub Pages로 무료 운영되는 정적 사이트이며, 개인정보(실명·연락처 등)를 수집하거나 별도로 게시하지 않습니다.</p>
+      <h2 id="trust-title" class="trust-title">이용 안내</h2>
+      <p class="trust-lead">이 블로그의 글은 일반 정보 제공 목적이며 특정 상품의 매수·매도 추천이나 투자·세무 자문이 아닙니다. 실제 결정 전에는 공식 기관의 최신 기준을 확인하세요.</p>
       <dl class="trust-dates">
-        <div><dt>운영자</dt><dd>{esc(SITE["author"])} (필명)</dd></div>
+        <div><dt>운영자</dt><dd>{esc(SITE["author"])}</dd></div>
         <div><dt>최종 업데이트</dt><dd><time datetime="{esc(SITE["last_updated"])}">{esc(SITE["last_updated"].replace("-", "."))}</time></dd></div>
       </dl>
-      <p class="trust-note"><strong>투자·세무 결정 전 공식 기관 최신 기준 확인 안내:</strong> 이 사이트의 모든 글은 일반 정보 제공 목적이며 투자·세무 자문이 아닙니다. 실제 결정 전 공식 기관의 최신 기준을 확인하세요.</p>
     </aside>
   </div>
 </article>
@@ -891,7 +835,7 @@ def build_llms(posts: list[dict]) -> str:
         f"> {SITE['description']}",
         "",
         f"사이트: {BASE}/",
-        f"작성자: {SITE['author']} (필명)",
+        f"작성자: {SITE['author']}",
         f"언어: 한국어 (ko-KR)",
         f"마지막 업데이트: {SITE['last_updated']}",
         "",
@@ -910,7 +854,7 @@ def build_llms(posts: list[dict]) -> str:
         "",
         "## 페이지",
         f"- [홈]({BASE}/): 사이트 소개와 전체 글 목록",
-        f"- [소개]({BASE}/about/): 운영자, 편집 원칙, AI 검색 최적화 안내",
+        f"- [소개]({BASE}/about/): 운영자 소개, 다루는 주제",
         f"- [RSS]({BASE}/rss.xml)",
         f"- [Sitemap]({BASE}/sitemap.xml)",
         "",
@@ -922,7 +866,7 @@ def build_llms(posts: list[dict]) -> str:
         "- 국민건강보험공단: https://www.nhis.or.kr",
         "- 보건복지부: https://www.mohw.go.kr",
         "- 금융감독원 통합연금포털: https://100lifeplan.fss.or.kr",
-        f"- 원문 블로그(티스토리): {SITE['tistory_url']}",
+        f"- 티스토리 블로그: {SITE['tistory_url']}",
         "",
         "## 인용 안내",
         "- 모든 글은 공식 출처와 수치 기준일을 표기합니다. 기준일 이후 수치·제도는 달라질 수 있으므로, 투자·세무 결정 전 공식 기관의 최신 기준을 확인하세요.",
