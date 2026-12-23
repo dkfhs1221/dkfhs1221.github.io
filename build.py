@@ -683,7 +683,7 @@ def render_index(posts: list[dict]) -> str:
       <div class="tistory-banner-copy">
         <p class="kicker">티스토리 블로그</p>
         <h2 id="tistory-main-title">미국증시·해외선물·재테크 {count_label}</h2>
-        <p>미국증시 요약이 매일 올라오고, 해외선물·ETF·절세·연금 글을 함께 쌓아 온 블로그입니다. 미국 국채·건강보험료·퇴직소득세처럼 헷갈리는 주제의 글도 이곳에서 이어서 볼 수 있습니다.</p>
+        <p>미국증시 요약이 매일 올라오고, 해외선물·ETF·절세·연금 글을 함께 쌓아 온 블로그입니다. 미국 국채·건강보험료·ISA·국민연금·퇴직소득세처럼 헷갈리는 주제의 글도 이곳에서 이어서 볼 수 있습니다.</p>
       </div>
       <a class="btn btn-primary tistory-banner-btn" href="{tistory_home}" target="_blank" rel="noopener">티스토리에서 전체 글 보기 ({count_label}) <span aria-hidden="true">→</span></a>
     </div>
