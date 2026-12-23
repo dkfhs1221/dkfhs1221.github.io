@@ -21,7 +21,11 @@ SITE = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["base_url"].rstrip("/")
 LIVE = "--live" in sys.argv
 
-PAGES = ["/", "/about/", "/posts/us-treasury-guide/", "/posts/health-insurance-saving/", "/posts/retirement-tax-irp/"]
+PAGES = [
+    "/", "/about/",
+    "/posts/us-treasury-guide/", "/posts/health-insurance-saving/", "/posts/retirement-tax-irp/",
+    "/posts/isa-account-guide/", "/posts/national-pension-strategy/",
+]
 
 # 화면에 보이는 텍스트(및 aria-label·alt·title)에 남아 있으면 안 되는 내부 용어·마케팅 표현
 BANNED_VISIBLE_TERMS = [
@@ -218,6 +222,8 @@ def main():
         for loc in locs:
             if loc and not loc.startswith(BASE):
                 errors.append(f"sitemap.xml 주소 불일치: {loc}")
+        if len(locs) != len(PAGES):
+            errors.append(f"sitemap.xml URL 수 {len(locs)} != {len(PAGES)}")
         print(f"  sitemap urls: {len(locs)}")
 
     ok, rss = fetch("/rss.xml")
@@ -230,8 +236,8 @@ def main():
         rroot = ET.fromstring(rss)
         items = rroot.findall("./channel/item")
         print(f"  rss items: {len(items)}")
-        if len(items) != 3:
-            errors.append(f"rss item 수 {len(items)} != 3")
+        if len(items) != len(PAGES) - 2:
+            errors.append(f"rss item 수 {len(items)} != {len(PAGES) - 2}")
 
     titles = {}
     for path in PAGES:
@@ -267,6 +273,22 @@ def main():
             errors.append(f"{path} og:url 불일치")
         if og_img and not (og_img.startswith(BASE) and og_img.endswith(".png")):
             errors.append(f"{path} og:image 이상: {og_img}")
+        # 검색엔진 소유권 인증 메타 태그 (site.json 값이 있을 때만, 값과 정확히 일치해야 함)
+        for key, name in (
+            ("google_site_verification", "google-site-verification"),
+            ("naver_site_verification", "naver-site-verification"),
+        ):
+            expect = str(SITE.get(key, "") or "").strip()
+            got = next((m.get("content", "") for m in c.metas if m.get("name") == name), None)
+            if expect:
+                if got != expect:
+                    errors.append(f"{path} {name} 메타 태그 불일치: {got!r}")
+            elif got is not None:
+                errors.append(f"{path} {name} 메타 태그가 빈 값으로 출력됨")
+        if path == "/":
+            post_cards = html_text.count('class="card post-card"')
+            if post_cards != len(PAGES) - 2:
+                errors.append(f"/ 주요 글 카드 수 {post_cards} != {len(PAGES) - 2}")
         # JSON-LD
         if path != "/" and len(c.scripts) == 0:
             errors.append(f"{path} JSON-LD 없음")

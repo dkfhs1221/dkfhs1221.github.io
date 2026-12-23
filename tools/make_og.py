@@ -118,17 +118,22 @@ def make(kind: str, output_name: str, title: str, category: str, footer: str, fo
 
 def main() -> None:
     font_path = find_font()
-    # 홈
-    make(
-        "home",
-        "home.png",
-        "돈과 세금을 공식 기준으로 정리하는 재테크 노트",
-        "재테크 가이드",
-        "미국 국채 · 건강보험료 · 퇴직소득세·IRP",
-        font_path,
-    )
+    # 인자를 주면 해당 slug(또는 "home")만 생성한다. 인자가 없으면 전체 생성.
+    wanted = set(sys.argv[1:])
+    if not wanted or "home" in wanted:
+        # 홈
+        make(
+            "home",
+            "home.png",
+            "돈과 세금을 공식 기준으로 정리하는 재테크 노트",
+            "재테크 가이드",
+            "미국 국채 · 건강보험료 · ISA · 국민연금 · 퇴직소득세·IRP",
+            font_path,
+        )
     for p in sorted((ROOT / "content" / "posts").glob("*.json")):
         post = json.loads(p.read_text(encoding="utf-8"))
+        if wanted and post["slug"] not in wanted and Path(post["og_image"]).stem not in wanted:
+            continue
         title = post["h1"].replace("&", "&")
         make(
             "post",

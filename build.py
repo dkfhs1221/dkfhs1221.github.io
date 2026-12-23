@@ -205,6 +205,19 @@ def footer_html(campaign: str = "home") -> str:
 """
 
 
+def verification_metas() -> str:
+    """검색엔진 소유권 인증 메타 태그 — site.json 에 값이 있는 항목만 출력한다."""
+    lines = []
+    for key, name in (
+        ("google_site_verification", "google-site-verification"),
+        ("naver_site_verification", "naver-site-verification"),
+    ):
+        value = str(SITE.get(key, "") or "").strip()
+        if value:
+            lines.append(f'<meta name="{name}" content="{esc(value)}">')
+    return "\n" + "\n".join(lines) if lines else ""
+
+
 def head_html(
     *,
     title: str,
@@ -230,7 +243,7 @@ def head_html(
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="author" content="{esc(SITE['author'])}">
+<meta name="author" content="{esc(SITE['author'])}">{verification_metas()}
 <meta name="theme-color" content="#0f172a">
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE['name'])} RSS" href="{BASE}/rss.xml">
@@ -606,7 +619,7 @@ def render_index(posts: list[dict]) -> str:
                 "name": SITE["author"],
                 "url": f"{BASE}/about/",
                 "description": SITE["author_bio"],
-                "knowsAbout": ["미국 국채", "T-Bill", "T-Note", "T-Bond", "건강보험료", "피부양자", "임의계속가입", "퇴직소득세", "IRP", "연금 수령 절세"],
+                "knowsAbout": ["미국 국채", "T-Bill", "T-Note", "T-Bond", "건강보험료", "피부양자", "임의계속가입", "ISA", "중개형 ISA", "손익통산", "국민연금", "추납", "연기수령", "퇴직소득세", "IRP", "연금 수령 절세"],
             },
             {
                 "@type": "ItemList",
@@ -627,7 +640,7 @@ def render_index(posts: list[dict]) -> str:
     }
 
     head = head_html(
-        title=f"{SITE['name']} — 미국 국채·건강보험료·퇴직소득세 가이드",
+        title=f"{SITE['name']} — 미국 국채·건강보험료·ISA·국민연금·퇴직소득세 가이드",
         description=SITE["description"],
         canonical_path="/",
         og_type="website",
@@ -643,7 +656,7 @@ def render_index(posts: list[dict]) -> str:
   <div class="wrap">
     <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> 미국주식 · 채권 · 세금 기록</p>
     <h1>돈과 세금을 알기 쉽게 정리하는<br><span class="accent">재테크 노트</span></h1>
-    <p class="hero-lead">미국 국채, 건강보험료, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 어디서 확인하고 어떻게 계산하는지 사례와 함께 풀어 씁니다.</p>
+    <p class="hero-lead">미국 국채, 건강보험료, ISA 계좌, 국민연금, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 어디서 확인하고 어떻게 계산하는지 사례와 함께 풀어 씁니다.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/posts/us-treasury-guide/">미국 국채 가이드 보기</a>
       <a class="btn btn-tistory" href="{tistory_home}" target="_blank" rel="noopener">티스토리 블로그 보기 ({count_label})</a>
@@ -692,7 +705,7 @@ def render_index(posts: list[dict]) -> str:
   <div class="wrap about-brief">
     <div>
       <h2>{esc(SITE["name"])} 소개</h2>
-      <p><strong>{esc(SITE["author"])}</strong>이 미국 국채, 건강보험료, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 특정 상품 추천이나 투자·세무 자문이 아닌 일반 정보입니다.</p>
+      <p><strong>{esc(SITE["author"])}</strong>이 미국 국채, 건강보험료, ISA 계좌, 국민연금, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 특정 상품 추천이나 투자·세무 자문이 아닌 일반 정보입니다.</p>
     </div>
     <a class="btn btn-outline" href="/about/">소개 페이지 보기</a>
   </div>
@@ -723,7 +736,7 @@ def render_about(posts: list[dict]) -> str:
     }
     head = head_html(
         title=f"소개 — {SITE['name']}",
-        description=f"{SITE['name']}는 미국 국채·건강보험료·퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리하는 블로그입니다. 다루는 주제와 운영자를 소개합니다.",
+        description=f"{SITE['name']}는 미국 국채·건강보험료·ISA·국민연금·퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리하는 블로그입니다. 다루는 주제와 운영자를 소개합니다.",
         canonical_path="/about/",
         og_type="website",
         og_image="/assets/og/home.png",
@@ -740,14 +753,14 @@ def render_about(posts: list[dict]) -> str:
       <nav class="breadcrumb" aria-label="breadcrumb"><ol><li><a href="/">홈</a></li><li aria-current="page">소개</li></ol></nav>
       <span class="pill pill-cat">소개</span>
       <h1>{esc(SITE["name"])} 소개</h1>
-      <p class="lead">미국 국채, 건강보험료, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다.</p>
+      <p class="lead">미국 국채, 건강보험료, ISA 계좌, 국민연금, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다.</p>
     </div>
   </header>
   <div class="wrap narrow article-body">
     <section class="post-section">
       <h2 id="who">누가 쓰나요</h2>
       <p>이 블로그는 <strong>{esc(SITE["author"])}</strong>이 직접 운영합니다. 개인 투자자와 직장인이 돈에 관한 결정을 내리기 전에 알아 두면 좋은 제도와 숫자를, 공신력 있는 기관 자료를 바탕으로 쉽게 풀어 씁니다.</p>
-      <p>주로 다루는 주제는 세 가지입니다. 미국 국채(T-Bill·T-Note·T-Bond), 건강보험료(직장·지역가입자·피부양자), 퇴직소득세와 IRP 연금 수령입니다.</p>
+      <p>주로 다루는 주제는 다섯 가지입니다. 미국 국채(T-Bill·T-Note·T-Bond), 건강보험료(직장·지역가입자·피부양자), ISA 계좌(비과세·손익통산·연금 전환), 국민연금(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령입니다.</p>
     </section>
     <section class="post-section">
       <h2 id="how">어떤 점을 신경 써서 쓰나요</h2>
@@ -842,6 +855,8 @@ def build_llms(posts: list[dict]) -> str:
         "## 핵심 주제",
         "- 미국 국채: T-Bill·T-Note·T-Bond 구조, SGOV·BIL·IEF·TLT ETF 비교, 세금과 환율, 만기 사다리 전략",
         "- 건강보험료: 직장·지역가입자·피부양자 구조, 피부양자 요건, 임의계속가입, ISA·사적연금 활용",
+        "- ISA 계좌: 비과세 한도(일반형 200만·서민형 400만 원), 9.9% 분리과세, 손익통산, 신탁형·일임형·중개형, 만기 후 연금 전환 세액공제",
+        "- 국민연금: 수령액 결정 구조, 추납(최대 10년), 연기수령(1년당 7.2%·최대 36%), 조기수령, 임의계속가입·임의가입",
         "- 퇴직소득세·IRP: 근속연수공제, 환산급여공제, 퇴직금 실효세율 비교, 30%·40% 감면, IRP 주의점",
         "",
         "## 글 목록",
@@ -865,6 +880,8 @@ def build_llms(posts: list[dict]) -> str:
         "- 홈택스(퇴직소득세 모의계산): https://www.hometax.go.kr",
         "- 국민건강보험공단: https://www.nhis.or.kr",
         "- 보건복지부: https://www.mohw.go.kr",
+        "- 국민연금공단: https://www.nps.or.kr",
+        "- 금융위원회: https://www.fsc.go.kr",
         "- 금융감독원 통합연금포털: https://100lifeplan.fss.or.kr",
         f"- 티스토리 블로그: {SITE['tistory_url']}",
         "",
