@@ -27,6 +27,19 @@ CSS_FILE = ROOT / "assets" / "style.css"
 CSS_VER = hashlib.md5(CSS_FILE.read_bytes()).hexdigest()[:8] if CSS_FILE.exists() else "1"
 KST = timezone(timedelta(hours=9))
 
+TISTORY_HOST = "future-economicfreedom.tistory.com"
+TISTORY_COUNT = SITE.get("tistory_post_count")
+TISTORY_COUNT_LABEL = f"{TISTORY_COUNT}편+" if TISTORY_COUNT else "다수"
+FUNNEL_TITLE = "📈 티스토리 본진에서 심화·최신 글 이어 보기"
+
+
+def tistory_href(url: str, campaign: str) -> str:
+    """티스토리 본진으로 보내는 링크에 유입 추적용 UTM 파라미터를 붙인다."""
+    if not url or TISTORY_HOST not in url or "utm_source=" in url:
+        return url
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source=geo_blog&utm_medium=referral&utm_campaign={campaign}"
+
 
 def esc(s) -> str:
     return html.escape(str(s), quote=True)
@@ -169,7 +182,7 @@ def header_html() -> str:
 """
 
 
-def footer_html() -> str:
+def footer_html(campaign: str = "home") -> str:
     return f"""
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -184,7 +197,7 @@ def footer_html() -> str:
       <a href="/sitemap.xml">Sitemap</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="/robots.txt">robots.txt</a>
-      <a href="{esc(SITE['tistory_url'])}" target="_blank" rel="noopener">티스토리 원문 블로그</a>
+      <a href="{esc(tistory_href(SITE['tistory_url'], campaign))}" target="_blank" rel="noopener">티스토리 원문 블로그</a>
     </nav>
   </div>
   <div class="wrap footer-bottom">
@@ -245,17 +258,74 @@ def head_html(
 </head>"""
 
 
-def page_shell(*, head: str, body_class: str, main: str, extra_scripts: str = "") -> str:
+def page_shell(*, head: str, body_class: str, main: str, extra_scripts: str = "", campaign: str = "home") -> str:
     return f"""{head}
 <body class="{esc(body_class)}">
 {header_html()}
 <main id="main">
 {main}
 </main>
-{footer_html()}{extra_scripts}
+{footer_html(campaign)}{extra_scripts}
 </body>
 </html>
 """
+
+
+# ---------------------------------------------------------------------------
+# 티스토리 본진 송객 박스
+# ---------------------------------------------------------------------------
+
+def render_funnel(post: dict, variant: str = "bottom") -> str:
+    """티스토리 본진 심화 글로 이어지는 송객 박스(mid: 본문 중간 / bottom: FAQ 직후)."""
+    funnel = post.get("funnel")
+    if not funnel or not funnel.get("items"):
+        return ""
+    campaign = post["slug"]
+    items = []
+    for it in funnel["items"]:
+        href = esc(tistory_href(it["url"], campaign))
+        is_source = it.get("tag") == "원문"
+        tag_cls = "funnel-tag funnel-tag-source" if is_source else "funnel-tag"
+        date = (
+            f'<time class="funnel-date" datetime="{esc(it["date"])}">{esc(it["date"].replace("-", "."))}</time>'
+            if it.get("date")
+            else ""
+        )
+        items.append(
+            f'<li class="funnel-item"><a href="{href}" target="_blank" rel="noopener">'
+            f'<span class="{tag_cls}">{esc(it["tag"])}</span>'
+            f'<span class="funnel-item-body"><strong class="funnel-item-title">{esc(it["title"])}</strong>'
+            f'<span class="funnel-item-desc">{esc(it.get("desc", ""))}</span></span>'
+            f'{date}<span class="funnel-arrow" aria-hidden="true">→</span></a></li>'
+        )
+    blog_href = esc(tistory_href(SITE["tistory_url"], campaign))
+    lead = (
+        f'<p class="funnel-lead">{esc(funnel["lead"])}</p>' if funnel.get("lead") else ""
+    )
+    if variant == "mid":
+        foot = (
+            '<div class="funnel-foot">'
+            '<p class="funnel-note">더 깊은 내용은 티스토리 본진에서 이어집니다.</p>'
+            f'<a class="funnel-more" href="{blog_href}" target="_blank" rel="noopener">티스토리 본진 전체 보기 '
+            '<span aria-hidden="true">→</span></a></div>'
+        )
+    else:
+        foot = (
+            '<div class="funnel-foot">'
+            f'<p class="funnel-note">티스토리 본진에는 미국증시·해외선물·재테크 글 {esc(TISTORY_COUNT_LABEL)}가 매일 쌓입니다.</p>'
+            f'<a class="btn funnel-btn" href="{blog_href}" target="_blank" rel="noopener">'
+            f'티스토리 본진 전체 보기 ({esc(TISTORY_COUNT_LABEL)}) <span aria-hidden="true">→</span></a></div>'
+        )
+    return (
+        f'<aside class="funnel-box funnel-{variant}" aria-label="티스토리 본진 심화 글 안내">\n'
+        '<div class="funnel-head">'
+        '<span class="funnel-kicker">티스토리 본진 · 원문 블로그</span>'
+        f'<p class="funnel-title">{FUNNEL_TITLE}</p>'
+        f'{lead}</div>\n'
+        '<ul class="funnel-list">' + "".join(items) + '</ul>\n'
+        f'{foot}\n'
+        '</aside>'
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -318,13 +388,18 @@ def render_post(post: dict, posts: list[dict]) -> str:
             + "</ul></aside>"
         )
 
-    # 본문 섹션
+    # 본문 섹션 (핵심 비교표 다음 지점에 중간 송객 박스 삽입)
+    campaign = post["slug"]
+    funnel = post.get("funnel") or {}
+    mid_after = funnel.get("mid_after")
     sections = []
     for s in post["sections"]:
         sections.append(
             f'<section class="post-section" aria-labelledby="{esc(s["id"])}">\n'
             f'<h2 id="{esc(s["id"])}">{s["h2"]}</h2>\n{render_blocks(s.get("blocks", []))}\n</section>'
         )
+        if mid_after and s["id"] == mid_after:
+            sections.append(render_funnel(post, "mid"))
     body = "\n".join(sections)
 
     # FAQ
@@ -346,7 +421,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
     source_items = []
     for src in post.get("sources", []):
         source_items.append(
-            f'<li><a href="{esc(src["url"])}" target="_blank" rel="noopener">{esc(src["label"])}</a>'
+            f'<li><a href="{esc(tistory_href(src["url"], campaign))}" target="_blank" rel="noopener">{esc(src["label"])}</a>'
             + (f' — {src["note"]}' if src.get("note") else "")
             + "</li>"
         )
@@ -386,9 +461,9 @@ def render_post(post: dict, posts: list[dict]) -> str:
         '<section class="post-section related" aria-labelledby="related">\n'
         '<h2 id="related">함께 읽으면 좋은 글</h2>\n'
         '<div class="card-grid two">' + "\n".join(related_cards) + "</div>\n"
-        '<p class="origin-note">이 글은 <a href="' + esc(SITE["tistory_url"]) + '" target="_blank" rel="noopener">'
+        '<p class="origin-note">이 글은 <a href="' + esc(tistory_href(SITE["tistory_url"], campaign)) + '" target="_blank" rel="noopener">'
         + esc(SITE["name"]) + " 원문 블로그(티스토리)</a>의 공개 글"
-        + (f' <a href="{esc(post["source_url"])}" target="_blank" rel="noopener">원문 보기</a>' if post.get("source_url") else "")
+        + (f' <a href="{esc(tistory_href(post["source_url"], campaign))}" target="_blank" rel="noopener">원문 보기</a>' if post.get("source_url") else "")
         + "을 2026년 12월 시점의 최신 기준에 맞춰 재구성·보강한 것입니다.</p>\n"
         "</section>"
     )
@@ -466,6 +541,8 @@ def render_post(post: dict, posts: list[dict]) -> str:
         "</ol></nav>"
     )
 
+    bottom_funnel = render_funnel(post, "bottom")
+
     main = f"""
 <article class="article">
   <header class="article-header">
@@ -487,12 +564,13 @@ def render_post(post: dict, posts: list[dict]) -> str:
     {toc}
     {body}
     {faq_html}
+    {bottom_funnel}
     {trust_html}
     {related_html}
   </div>
 </article>
 """
-    return page_shell(head=head, body_class="page-post", main=main)
+    return page_shell(head=head, body_class="page-post", main=main, campaign=campaign)
 
 
 # ---------------------------------------------------------------------------
@@ -566,6 +644,9 @@ def render_index(posts: list[dict]) -> str:
         jsonld=jsonld,
     )
 
+    tistory_home = esc(tistory_href(SITE["tistory_url"], "home"))
+    count_label = esc(TISTORY_COUNT_LABEL)
+
     main = f"""
 <section class="hero">
   <div class="wrap">
@@ -574,6 +655,7 @@ def render_index(posts: list[dict]) -> str:
     <p class="hero-lead">미국 국채, 건강보험료, 퇴직소득세·IRP. 어디서 확인하고 어떻게 계산하는지 공식 자료와 기준일을 함께 정리합니다. AI 검색과 일반 검색 모두에서 근거를 확인할 수 있도록 구조화했습니다.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/posts/us-treasury-guide/">미국 국채 가이드 보기</a>
+      <a class="btn btn-tistory" href="{tistory_home}" target="_blank" rel="noopener">📈 티스토리 본진 보기 ({count_label} 미국증시·해외선물·재테크)</a>
       <a class="btn btn-ghost" href="/about/">소개 읽기</a>
     </div>
     <ul class="hero-badges" aria-label="사이트 특징">
@@ -594,6 +676,19 @@ def render_index(posts: list[dict]) -> str:
     </div>
     <div class="card-grid">
       {"".join(cards)}
+    </div>
+  </div>
+</section>
+
+<section class="section tistory-cta" id="tistory-main" aria-labelledby="tistory-main-title">
+  <div class="wrap">
+    <div class="tistory-banner">
+      <div class="tistory-banner-copy">
+        <p class="kicker">Tistory Main Blog</p>
+        <h2 id="tistory-main-title">티스토리 본진 — 미국증시·해외선물·재테크 {count_label}</h2>
+        <p>미국증시 요약이 매일 올라오고, 해외선물·ETF·절세·연금 글을 함께 쌓아 온 원문 블로그입니다. 이곳의 기둥 글은 티스토리 본진의 원문을 2026년 12월 기준으로 재구성한 것입니다.</p>
+      </div>
+      <a class="btn btn-primary tistory-banner-btn" href="{tistory_home}" target="_blank" rel="noopener">티스토리 본진 보기 ({count_label} 미국증시·해외선물·재테크) <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -647,7 +742,7 @@ def render_index(posts: list[dict]) -> str:
   </div>
 </section>
 """
-    return page_shell(head=head, body_class="page-home", main=main)
+    return page_shell(head=head, body_class="page-home", main=main, campaign="home")
 
 
 def render_about(posts: list[dict]) -> str:
@@ -711,7 +806,7 @@ def render_about(posts: list[dict]) -> str:
       <p>이 사이트는 AI 검색이 내용을 정확히 인용할 수 있도록 설계된 정적 사이트입니다. <a href="/robots.txt">robots.txt</a>에서 OAI-SearchBot·GPTBot·PerplexityBot·ClaudeBot 등 AI 검색 봇을 명시적으로 허용하고, <a href="/llms.txt">llms.txt</a>에 사이트 소개와 모든 글의 URL·요약·기준일을 정리했습니다. 각 페이지에는 정확히 하나의 H1, 고유한 제목과 설명, JSON-LD(BlogPosting·FAQPage), 정규 URL이 포함됩니다.</p>
       <ul>
         <li><a href="/sitemap.xml">sitemap.xml</a> · <a href="/rss.xml">rss.xml</a> · <a href="/llms.txt">llms.txt</a></li>
-        <li>원문 블로그(티스토리): <a href="{esc(SITE['tistory_url'])}" target="_blank" rel="noopener">{esc(SITE["tistory_url"])}</a></li>
+        <li>원문 블로그(티스토리): <a href="{esc(tistory_href(SITE['tistory_url'], 'about'))}" target="_blank" rel="noopener">{esc(SITE["tistory_url"])}</a></li>
       </ul>
     </section>
     <section class="post-section">
@@ -730,7 +825,7 @@ def render_about(posts: list[dict]) -> str:
   </div>
 </article>
 """
-    return page_shell(head=head, body_class="page-about", main=main)
+    return page_shell(head=head, body_class="page-about", main=main, campaign="about")
 
 
 def render_404() -> str:

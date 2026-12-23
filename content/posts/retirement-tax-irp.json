@@ -191,6 +191,33 @@
       ]
     }
   ],
+  "funnel": {
+    "mid_after": "compare",
+    "lead": "이 글을 재구성한 원문과, 연금저축·IRP·ETF 운용을 더 깊게 다룬 티스토리 본진 글입니다.",
+    "items": [
+      {
+        "url": "https://future-economicfreedom.tistory.com/735",
+        "tag": "원문",
+        "title": "퇴직소득세 완전 정리 - 직장인이 반드시 알아야 할 퇴직금 세금 최소화 전략",
+        "desc": "이 가이드의 바탕이 된 원문. 퇴직금 세금을 줄이는 수령 전략",
+        "date": "2026-11-21"
+      },
+      {
+        "url": "https://future-economicfreedom.tistory.com/615",
+        "tag": "심화",
+        "title": "연금저축 vs IRP 완전 비교 - 900만원 세액공제, 어떤 계좌에 얼마씩 넣을까",
+        "desc": "연금저축과 IRP의 세액공제 한도·투자 가능 상품·수령 조건 비교",
+        "date": "2026-08-11"
+      },
+      {
+        "url": "https://future-economicfreedom.tistory.com/758",
+        "tag": "최신",
+        "title": "연금저축 ETF 포트폴리오 실전 가이드 - 세액공제받으며 노후를 설계하는 가장 효율적인 방법",
+        "desc": "세액공제와 비과세를 살리며 연금저축을 ETF로 운용하는 방법",
+        "date": "2026-12-12"
+      }
+    ]
+  },
   "faq": [
     {
       "q": "퇴직금 1억 원이면 퇴직소득세가 얼마인가요?",

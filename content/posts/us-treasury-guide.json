@@ -236,6 +236,33 @@
       ]
     }
   ],
+  "funnel": {
+    "mid_after": "bond-vs-etf",
+    "lead": "이 글을 재구성한 원문과, 금리·국채 ETF를 더 깊게 다룬 티스토리 본진 글입니다.",
+    "items": [
+      {
+        "url": "https://future-economicfreedom.tistory.com/696",
+        "tag": "원문",
+        "title": "미국 국채 직접 투자 완전 정리 - T-Bill·T-Note·T-Bond, 달러로 이자 받는 가장 안전한 방법",
+        "desc": "이 가이드의 바탕이 된 원문. 국채 종류와 달러 이자 구조를 2026년 10월 기준으로 정리",
+        "date": "2026-10-27"
+      },
+      {
+        "url": "https://future-economicfreedom.tistory.com/674",
+        "tag": "심화",
+        "title": "미국 국채 ETF 완전 정복 - TLT·IEF·SHY, 금리와 채권 가격의 관계",
+        "desc": "만기별 미국 국채 ETF 3종과 금리·채권 가격이 반대로 움직이는 구조",
+        "date": "2026-10-05"
+      },
+      {
+        "url": "https://future-economicfreedom.tistory.com/746",
+        "tag": "최신",
+        "title": "채권 ETF 완전 비교 - TLT·AGG·BND·SCHP, 금리 하락기 채권 투자 전략",
+        "desc": "채권 ETF 4종의 투자 성격 차이와 금리 하락기 활용법",
+        "date": "2026-12-01"
+      }
+    ]
+  },
   "faq": [
     {
       "q": "미국 국채 이자에는 세금이 얼마나 붙나요?",

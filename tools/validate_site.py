@@ -230,6 +230,26 @@ def main():
                         errors.append(f"{path} JSON-LD {need} 누락")
             if path == "/" and "WebSite" not in types:
                 errors.append("/ JSON-LD WebSite 누락")
+        # 티스토리 송객 박스 & UTM 추적
+        if path.startswith("/posts/"):
+            if html_text.count('class="funnel-box') < 2:
+                errors.append(f"{path} 티스토리 송객 박스(중간·하단) 누락")
+            if "티스토리 본진에서 심화·최신 글 이어 보기" not in html_text:
+                errors.append(f"{path} 송객 박스 제목 누락")
+        if path == "/":
+            if html_text.count("티스토리 본진 보기") < 2:
+                errors.append("/ 티스토리 본진 보기 버튼 누락")
+        campaign = "home" if path == "/" else ("about" if path == "/about/" else path.strip("/").split("/")[-1])
+        tistory_links = [l for l in c.links if l.get("href") and "future-economicfreedom.tistory.com" in l["href"]]
+        if not tistory_links:
+            errors.append(f"{path} 티스토리 송객 링크 없음")
+        for l in tistory_links:
+            thref = l["href"]
+            for need in ("utm_source=geo_blog", "utm_medium=referral", f"utm_campaign={campaign}"):
+                if need not in thref:
+                    errors.append(f"{path} 티스토리 링크 UTM 누락({need}): {thref}")
+            if l.get("rel") != "noopener":
+                errors.append(f"{path} 티스토리 링크 rel=noopener 누락: {thref}")
         # 내부 링크 & 앵커
         for l in c.links:
             href = l.get("href")

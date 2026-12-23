@@ -212,6 +212,33 @@
       ]
     }
   ],
+  "funnel": {
+    "mid_after": "dependent",
+    "lead": "이 글을 재구성한 원문과, 연금·절세 계좌를 더 깊게 다룬 티스토리 본진 글입니다.",
+    "items": [
+      {
+        "url": "https://future-economicfreedom.tistory.com/730",
+        "tag": "원문",
+        "title": "건강보험료 절약 완전 가이드 - 직장·지역가입자·피부양자, 내 보험료를 낮추는 합법적 방법",
+        "desc": "이 가이드의 바탕이 된 원문. 가입자 유형별 보험료 구조와 절약법",
+        "date": "2026-11-17"
+      },
+      {
+        "url": "https://future-economicfreedom.tistory.com/742",
+        "tag": "심화",
+        "title": "국민연금 수령액 극대화 전략 - 추납·연기수령·임의계속가입 완전 가이드",
+        "desc": "임의계속가입·추납·연기수령으로 국민연금 수령액을 늘리는 방법",
+        "date": "2026-11-28"
+      },
+      {
+        "url": "https://future-economicfreedom.tistory.com/754",
+        "tag": "최신",
+        "title": "ISA 계좌 완전 활용법 - 비과세 만능통장으로 세금을 줄이는 실전 전략",
+        "desc": "ISA 비과세·손익통산 구조와 세금을 줄이는 실전 활용법",
+        "date": "2026-12-08"
+      }
+    ]
+  },
   "faq": [
     {
       "q": "2026년 건강보험료율은 얼마인가요?",
