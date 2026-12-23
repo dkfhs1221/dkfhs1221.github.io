@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import re
 from datetime import datetime, timezone, timedelta
@@ -22,6 +23,8 @@ CONTENT_DIR = ROOT / "content"
 POSTS_DIR = CONTENT_DIR / "posts"
 SITE = json.loads((CONTENT_DIR / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["base_url"].rstrip("/")
+CSS_FILE = ROOT / "assets" / "style.css"
+CSS_VER = hashlib.md5(CSS_FILE.read_bytes()).hexdigest()[:8] if CSS_FILE.exists() else "1"
 KST = timezone(timedelta(hours=9))
 
 
@@ -224,7 +227,7 @@ def head_html(
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:site_name" content="{esc(SITE['name'])}">
 <meta property="og:locale" content="{esc(SITE['locale'])}">
