@@ -127,7 +127,7 @@ def main() -> None:
             "home.png",
             "돈과 세금을 공식 기준으로 정리하는 재테크 노트",
             "재테크 가이드",
-            "미국 국채 · 건강보험료 · ISA · 국민연금 · 퇴직소득세·IRP",
+            "미국 국채 · 건강보험료 · 실손보험 · ISA · 국민연금 · 퇴직소득세·IRP",
             font_path,
         )
     for p in sorted((ROOT / "content" / "posts").glob("*.json")):

@@ -4,9 +4,17 @@
     <title>해선최부장 재테크 노트</title>
     <link>https://haesun-note.vercel.app/</link>
     <atom:link href="https://haesun-note.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), ISA 계좌(비과세·손익통산·연금 전환), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
+    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), 실손보험 세대별 비교(1~5세대 자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <item>
+      <title>실손보험 세대별 비교: 1세대부터 5세대까지, 유지할까 갈아탈까</title>
+      <link>https://haesun-note.vercel.app/posts/indemnity-insurance-generations/</link>
+      <guid isPermaLink="true">https://haesun-note.vercel.app/posts/indemnity-insurance-generations/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+      <category>실손보험·의료비</category>
+      <description>실손보험 1세대부터 5세대(2026년 5월 출시)까지 판매 기간·자기부담률·재가입 주기·보험료 구조를 비교하고, 2026년 11월 23일 시행된 계약전환 할인(5세대 전환 후 3년간 50%)과 선택형 할인특약, 유지·전환 판단 기준과 체크리스트를 2026년 12월 기준으로 정리했습니다.</description>
+    </item>
     <item>
       <title>ISA 계좌 완전 활용법: 비과세·손익통산·연금 전환까지</title>
       <link>https://haesun-note.vercel.app/posts/isa-account-guide/</link>
