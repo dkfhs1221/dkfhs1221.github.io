@@ -205,6 +205,14 @@ def footer_html(campaign: str = "home") -> str:
 """
 
 
+def analytics_html() -> str:
+    """Vercel Web Analytics 스니펫 (모든 페이지 공통, 화면에는 보이지 않음)."""
+    return """<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>"""
+
+
 def verification_metas() -> str:
     """검색엔진 소유권 인증 메타 태그 — site.json 에 값이 있는 항목만 출력한다."""
     lines = []
@@ -276,6 +284,7 @@ def page_shell(*, head: str, body_class: str, main: str, extra_scripts: str = ""
 {main}
 </main>
 {footer_html(campaign)}{extra_scripts}
+{analytics_html()}
 </body>
 </html>
 """
