@@ -4,9 +4,17 @@
     <title>해선최부장 재테크 노트</title>
     <link>https://haesun-note.vercel.app/</link>
     <atom:link href="https://haesun-note.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), 실손보험 세대별 비교(1~5세대 자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
+    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), 실손보험 세대별 비교(1~5세대 자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 연금저축 ETF 포트폴리오(세액공제·과세이연·나이별 배분·연금 수령 세금), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <item>
+      <title>연금저축 ETF 포트폴리오 실전 가이드: 세액공제부터 나이별 배분까지</title>
+      <link>https://haesun-note.vercel.app/posts/pension-savings-etf-portfolio/</link>
+      <guid isPermaLink="true">https://haesun-note.vercel.app/posts/pension-savings-etf-portfolio/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+      <category>연금저축·ETF</category>
+      <description>연금저축 세액공제(연 600만 원, IRP 합산 900만 원, 공제율 16.5%·13.2%)와 과세이연 구조, 연금저축펀드에서 살 수 있는 국내 상장 ETF, 30·40·50대 자산 배분 예시, 만 55세 이후 연금 수령 요건과 연금소득세(5.5%·4.4%·3.3%), 중도해지 기타소득세 16.5%까지 2026년 12월 기준으로 정리했습니다.</description>
+    </item>
     <item>
       <title>실손보험 세대별 비교: 1세대부터 5세대까지, 유지할까 갈아탈까</title>
       <link>https://haesun-note.vercel.app/posts/indemnity-insurance-generations/</link>
