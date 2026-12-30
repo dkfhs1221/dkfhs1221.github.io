@@ -4,9 +4,17 @@
     <title>해선최부장 재테크 노트</title>
     <link>https://haesun-note.vercel.app/</link>
     <atom:link href="https://haesun-note.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), 실손보험 세대별 비교(1~5세대 자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 연금저축 ETF 포트폴리오(세액공제·과세이연·나이별 배분·연금 수령 세금), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
+    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), 실손보험 세대별 비교(1~5세대 자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 연금저축 ETF 포트폴리오(세액공제·과세이연·나이별 배분·연금 수령 세금), 펀드 vs ETF 비교(액티브·인덱스 펀드·ETF 총보수·세금·거래 방식), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <item>
+      <title>펀드 vs ETF 비교 가이드: 액티브·인덱스·ETF, 비용과 세금부터 고르는 법까지</title>
+      <link>https://haesun-note.vercel.app/posts/fund-vs-etf-guide/</link>
+      <guid isPermaLink="true">https://haesun-note.vercel.app/posts/fund-vs-etf-guide/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0900</pubDate>
+      <category>펀드·ETF</category>
+      <description>액티브 펀드·인덱스 펀드·ETF의 구조와 거래 방식, 총보수·판매보수·실제부담비용 차이, SPIVA 초과수익 통계, 국내외 상장 ETF와 펀드의 세금(비과세·15.4%·양도소득세 22%), ISA·연금계좌 활용, 1억 원 20년 비용 계산, 코어-새틀라이트 선택 기준까지 2026년 12월 기준으로 정리했습니다.</description>
+    </item>
     <item>
       <title>연금저축 ETF 포트폴리오 실전 가이드: 세액공제부터 나이별 배분까지</title>
       <link>https://haesun-note.vercel.app/posts/pension-savings-etf-portfolio/</link>

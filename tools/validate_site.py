@@ -27,6 +27,7 @@ PAGES = [
     "/posts/isa-account-guide/", "/posts/national-pension-strategy/",
     "/posts/indemnity-insurance-generations/",
     "/posts/pension-savings-etf-portfolio/",
+    "/posts/fund-vs-etf-guide/",
 ]
 
 # 화면에 보이는 텍스트(및 aria-label·alt·title)에 남아 있으면 안 되는 내부 용어·마케팅 표현
