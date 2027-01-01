@@ -628,7 +628,7 @@ def render_index(posts: list[dict]) -> str:
                 "name": SITE["author"],
                 "url": f"{BASE}/about/",
                 "description": SITE["author_bio"],
-                "knowsAbout": ["미국 국채", "T-Bill", "T-Note", "T-Bond", "건강보험료", "피부양자", "임의계속가입", "실손보험", "5세대 실손보험", "계약전환 할인", "선택형 할인특약", "ISA", "중개형 ISA", "손익통산", "연금저축", "연금저축펀드", "연금저축 ETF", "과세이연", "연금소득세", "펀드 vs ETF", "ETF", "액티브 펀드", "인덱스 펀드", "총보수", "실제부담비용", "국민연금", "추납", "연기수령", "퇴직소득세", "IRP", "연금 수령 절세"],
+                "knowsAbout": ["미국 국채", "T-Bill", "T-Note", "T-Bond", "건강보험료", "피부양자", "임의계속가입", "실손보험", "5세대 실손보험", "계약전환 할인", "선택형 할인특약", "ISA", "중개형 ISA", "손익통산", "연금저축", "연금저축펀드", "연금저축 ETF", "과세이연", "연금소득세", "펀드 vs ETF", "ETF", "액티브 펀드", "인덱스 펀드", "총보수", "실제부담비용", "사회초년생 재테크", "월급 통장", "비상금", "적립식 투자", "생산적금융 ISA", "국민연금", "추납", "연기수령", "퇴직소득세", "IRP", "연금 수령 절세"],
             },
             {
                 "@type": "ItemList",
@@ -649,7 +649,7 @@ def render_index(posts: list[dict]) -> str:
     }
 
     head = head_html(
-        title=f"{SITE['name']} — 미국 국채·건강보험료·실손보험·ISA·연금저축 ETF·펀드 vs ETF·국민연금·퇴직소득세 가이드",
+        title=f"{SITE['name']} — 미국 국채·건강보험료·실손보험·ISA·연금저축 ETF·펀드 vs ETF·국민연금·퇴직소득세·사회초년생 재테크 가이드",
         description=SITE["description"],
         canonical_path="/",
         og_type="website",
@@ -665,7 +665,7 @@ def render_index(posts: list[dict]) -> str:
   <div class="wrap">
     <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> 미국주식 · 채권 · 세금 기록</p>
     <h1>돈과 세금을 알기 쉽게 정리하는<br><span class="accent">재테크 노트</span></h1>
-    <p class="hero-lead">미국 국채, 건강보험료, 실손보험, ISA 계좌, 연금저축 ETF, 펀드 vs ETF, 국민연금, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 어디서 확인하고 어떻게 계산하는지 사례와 함께 풀어 씁니다.</p>
+    <p class="hero-lead">미국 국채, 건강보험료, 실손보험, ISA 계좌, 연금저축 ETF, 펀드 vs ETF, 국민연금, 퇴직소득세·IRP, 사회초년생 재테크처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 어디서 확인하고 어떻게 계산하는지 사례와 함께 풀어 씁니다.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/posts/us-treasury-guide/">미국 국채 가이드 보기</a>
       <a class="btn btn-tistory" href="{tistory_home}" target="_blank" rel="noopener">티스토리 블로그 보기 ({count_label})</a>
@@ -692,7 +692,7 @@ def render_index(posts: list[dict]) -> str:
       <div class="tistory-banner-copy">
         <p class="kicker">티스토리 블로그</p>
         <h2 id="tistory-main-title">미국증시·해외선물·재테크 {count_label}</h2>
-        <p>미국증시 요약이 매일 올라오고, 해외선물·ETF·절세·연금 글을 함께 쌓아 온 블로그입니다. 미국 국채·건강보험료·실손보험·ISA·연금저축 ETF·펀드 vs ETF·국민연금·퇴직소득세처럼 헷갈리는 주제의 글도 이곳에서 이어서 볼 수 있습니다.</p>
+        <p>미국증시 요약이 매일 올라오고, 해외선물·ETF·절세·연금 글을 함께 쌓아 온 블로그입니다. 미국 국채·건강보험료·실손보험·ISA·연금저축 ETF·펀드 vs ETF·국민연금·퇴직소득세·사회초년생 재테크처럼 헷갈리는 주제의 글도 이곳에서 이어서 볼 수 있습니다.</p>
       </div>
       <a class="btn btn-primary tistory-banner-btn" href="{tistory_home}" target="_blank" rel="noopener">티스토리에서 전체 글 보기 ({count_label}) <span aria-hidden="true">→</span></a>
     </div>
@@ -714,7 +714,7 @@ def render_index(posts: list[dict]) -> str:
   <div class="wrap about-brief">
     <div>
       <h2>{esc(SITE["name"])} 소개</h2>
-      <p><strong>{esc(SITE["author"])}</strong>이 미국 국채, 건강보험료, 실손보험, ISA 계좌, 연금저축 ETF, 펀드 vs ETF, 국민연금, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 특정 상품 추천이나 투자·세무 자문이 아닌 일반 정보입니다.</p>
+      <p><strong>{esc(SITE["author"])}</strong>이 미국 국채, 건강보험료, 실손보험, ISA 계좌, 연금저축 ETF, 펀드 vs ETF, 국민연금, 퇴직소득세·IRP, 사회초년생 재테크처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다. 특정 상품 추천이나 투자·세무 자문이 아닌 일반 정보입니다.</p>
     </div>
     <a class="btn btn-outline" href="/about/">소개 페이지 보기</a>
   </div>
@@ -745,7 +745,7 @@ def render_about(posts: list[dict]) -> str:
     }
     head = head_html(
         title=f"소개 — {SITE['name']}",
-        description=f"{SITE['name']}는 미국 국채·건강보험료·실손보험·ISA·연금저축 ETF·펀드 vs ETF·국민연금·퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리하는 블로그입니다. 다루는 주제와 운영자를 소개합니다.",
+        description=f"{SITE['name']}는 미국 국채·건강보험료·실손보험·ISA·연금저축 ETF·펀드 vs ETF·국민연금·퇴직소득세·IRP·사회초년생 재테크처럼 헷갈리는 돈 이야기를 알기 쉽게 정리하는 블로그입니다. 다루는 주제와 운영자를 소개합니다.",
         canonical_path="/about/",
         og_type="website",
         og_image="/assets/og/home.png",
@@ -762,14 +762,14 @@ def render_about(posts: list[dict]) -> str:
       <nav class="breadcrumb" aria-label="breadcrumb"><ol><li><a href="/">홈</a></li><li aria-current="page">소개</li></ol></nav>
       <span class="pill pill-cat">소개</span>
       <h1>{esc(SITE["name"])} 소개</h1>
-      <p class="lead">미국 국채, 건강보험료, 실손보험, ISA 계좌, 연금저축 ETF, 펀드 vs ETF, 국민연금, 퇴직소득세·IRP처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다.</p>
+      <p class="lead">미국 국채, 건강보험료, 실손보험, ISA 계좌, 연금저축 ETF, 펀드 vs ETF, 국민연금, 퇴직소득세·IRP, 사회초년생 재테크처럼 헷갈리는 돈 이야기를 알기 쉽게 정리합니다.</p>
     </div>
   </header>
   <div class="wrap narrow article-body">
     <section class="post-section">
       <h2 id="who">누가 쓰나요</h2>
       <p>이 블로그는 <strong>{esc(SITE["author"])}</strong>이 직접 운영합니다. 개인 투자자와 직장인이 돈에 관한 결정을 내리기 전에 알아 두면 좋은 제도와 숫자를, 공신력 있는 기관 자료를 바탕으로 쉽게 풀어 씁니다.</p>
-      <p>주로 다루는 주제는 여덟 가지입니다. 미국 국채(T-Bill·T-Note·T-Bond), 건강보험료(직장·지역가입자·피부양자), 실손보험(1~5세대 비교·자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 연금저축 ETF(세액공제·과세이연·나이별 배분), 펀드 vs ETF(액티브·인덱스 펀드·ETF 총보수·세금), 국민연금(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령입니다.</p>
+      <p>주로 다루는 주제는 아홉 가지입니다. 미국 국채(T-Bill·T-Note·T-Bond), 건강보험료(직장·지역가입자·피부양자), 실손보험(1~5세대 비교·자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 연금저축 ETF(세액공제·과세이연·나이별 배분), 펀드 vs ETF(액티브·인덱스 펀드·ETF 총보수·세금), 국민연금(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령, 사회초년생 첫 재테크(통장 설계·비상금·세제혜택 계좌·지수 ETF 적립)입니다.</p>
     </section>
     <section class="post-section">
       <h2 id="how">어떤 점을 신경 써서 쓰나요</h2>
@@ -868,6 +868,7 @@ def build_llms(posts: list[dict]) -> str:
         "- ISA 계좌: 비과세 한도(일반형 200만·서민형 400만 원), 9.9% 분리과세, 손익통산, 신탁형·일임형·중개형, 만기 후 연금 전환 세액공제",
         "- 연금저축·IRP ETF: 세액공제 한도(연금저축 600만·합산 900만 원), 공제율 16.5%·13.2%, 과세이연, 위험자산 한도(연금저축 100%·IRP 70%), 연금 수령 요건(55세·5년), 연금소득세 5.5·4.4·3.3%, 사적연금 1,500만 원 기준, 중도해지 기타소득세 16.5%",
         "- 펀드 vs ETF: 액티브·인덱스 펀드와 ETF 구조·거래 방식, 총보수·판매보수·실제부담비용, SPIVA 초과수익 통계, 국내주식형 비과세(TR형 예외)·국내 상장 해외주식형 15.4%·해외 상장 ETF 양도소득세 22%, ISA·연금계좌 활용, 코어-새틀라이트",
+        "- 사회초년생 재테크: 통장 3개 분리·선저축 후소비(월급의 20~30%), 비상금 3~6개월치(CMA·파킹통장·단기 MMF), 연금저축 세액공제(연 600만 원·16.5%/13.2%·IRP 합산 900만 원), ISA(연 2,000만 원·총 1억 원·비과세 200만/400만 원·9.9% 분리과세·3년), 생산적금융 ISA(2027-01-01 신설·총 2억 원), S&P 500·나스닥 100 지수 ETF 적립식(DCA)",
         "- 국민연금: 수령액 결정 구조, 추납(최대 10년), 연기수령(1년당 7.2%·최대 36%), 조기수령, 임의계속가입·임의가입",
         "- 퇴직소득세·IRP: 근속연수공제, 환산급여공제, 퇴직금 실효세율 비교, 30%·40% 감면, IRP 주의점",
         "",
@@ -897,6 +898,7 @@ def build_llms(posts: list[dict]) -> str:
         "- 금융감독원: https://www.fss.or.kr",
         "- 내보험찾아줌: https://cont.insure.or.kr",
         "- 금융감독원 통합연금포털: https://100lifeplan.fss.or.kr",
+        "- 국가법령정보센터: https://www.law.go.kr",
         f"- 티스토리 블로그: {SITE['tistory_url']}",
         "",
         "## 인용 안내",

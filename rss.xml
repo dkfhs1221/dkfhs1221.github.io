@@ -4,9 +4,17 @@
     <title>해선최부장 재테크 노트</title>
     <link>https://haesun-note.vercel.app/</link>
     <atom:link href="https://haesun-note.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), 실손보험 세대별 비교(1~5세대 자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 연금저축 ETF 포트폴리오(세액공제·과세이연·나이별 배분·연금 수령 세금), 펀드 vs ETF 비교(액티브·인덱스 펀드·ETF 총보수·세금·거래 방식), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
+    <description>미국 국채(T-Bill·T-Note·T-Bond·SGOV·IEF·TLT), 건강보험료 절약(직장·지역가입자·피부양자·임의계속가입), 실손보험 세대별 비교(1~5세대 자기부담률·전환 할인), ISA 계좌(비과세·손익통산·연금 전환), 연금저축 ETF 포트폴리오(세액공제·과세이연·나이별 배분·연금 수령 세금), 펀드 vs ETF 비교(액티브·인덱스 펀드·ETF 총보수·세금·거래 방식), 사회초년생 첫 재테크(통장 쪼개기·비상금·세제혜택 계좌·지수 ETF 적립식), 국민연금 수령액 극대화(추납·연기수령·임의계속가입), 퇴직소득세와 IRP 연금 수령 절세 전략을 알기 쉽게 정리하는 재테크 노트입니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0900</lastBuildDate>
+    <item>
+      <title>사회초년생 첫 재테크 가이드: 월급통장 설계부터 첫 ETF 투자까지</title>
+      <link>https://haesun-note.vercel.app/posts/first-investing-guide/</link>
+      <guid isPermaLink="true">https://haesun-note.vercel.app/posts/first-investing-guide/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0900</pubDate>
+      <category>사회초년생 재테크</category>
+      <description>사회초년생 재테크는 통장 쪼개기와 선저축 후소비, 비상금 3~6개월치, 연금저축·ISA 세제혜택 계좌, 지수 ETF 적립식 투자 순서로 시작합니다. 급여통장 자동이체 설계, CMA·파킹통장 비상금, 연금저축 세액공제(연 600만 원·16.5%/13.2%)와 ISA(연 2,000만 원·총 1억 원·비과세 200만/400만 원·9.9% 분리과세), 2027년 1월 1일 신설되는 생산적금융 ISA, VOO·QQQ·VT와 국내 상장 ETF의 세금 차이, 첫 해 12개월 실행 계획까지 2027년 1월 기준으로 정리했습니다.</description>
+    </item>
     <item>
       <title>펀드 vs ETF 비교 가이드: 액티브·인덱스·ETF, 비용과 세금부터 고르는 법까지</title>
       <link>https://haesun-note.vercel.app/posts/fund-vs-etf-guide/</link>
